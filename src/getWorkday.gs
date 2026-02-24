@@ -1,6 +1,6 @@
 /**
- * Calculate workday based on 3AM boundary
- * Time before 3AM belongs to previous day
+ * Calculate workday based on 4AM boundary
+ * Time before 4AM belongs to previous day
  */
 function getWorkday(datetime) {
   var workday;
@@ -19,10 +19,10 @@ function getWorkday(datetime) {
     workday = new Date();
   }
 
-  // If current time is before 3AM, consider it part of previous day
+  // If current time is before 4AM, consider it part of previous day
   // Use try-catch to be extra safe
   try {
-    if (workday.getHours() < 3) {
+    if (workday.getHours() < 4) {
       workday.setDate(workday.getDate() - 1);
     }
   } catch (e) {
